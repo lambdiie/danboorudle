@@ -1,23 +1,23 @@
-interface Tag {
-  name: string,
-  id: number,
-  post_count: number,
-}
-
 async function fetchTagData() {
-  const tagSearchParams = new URLSearchParams({
-    "search[order]": "count",
-    "search[category]": "4",
-    limit: "1000",
-    page: "1",
-  });
+  const tagArray: Tag[] = [];
 
-  const tagdata = await fetch(
-    "https://danbooru.donmai.us/tags.json?" + tagSearchParams
-  );
-  const tags = await tagdata.json();
+  for (let i = 1; i <= 3; ++i) {
+    const tagSearchParams = new URLSearchParams({
+      "search[order]": "count",
+      "search[category]": "4",
+      limit: "1000",
+      page: `${i}`,
+    });
 
-  return tags;
+    const tagdata = await fetch(
+      "https://danbooru.donmai.us/tags.json?" + tagSearchParams
+    );
+    const tags = await tagdata.json();
+
+    tagArray.push(...tags);
+  }
+
+  return tagArray;
 }
 
 async function fetchPostData(tag: Tag) {
