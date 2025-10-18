@@ -1,13 +1,14 @@
-import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
+import { clsx, type ClassValue } from "clsx";
+import { get } from "http";
+import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
+  return twMerge(clsx(inputs));
 }
 
 // capitalize: splits underlines into words and capitalizes the first letter of each word
 // ex: trailblazer_(honkai:_star_rail) -> Trailblazer (Honkai: Star Rail)
-export function capitalize(string: string) {
+function capitalize(string: string) {
   return string
     .split("_")
     .map((s) => {
@@ -17,3 +18,9 @@ export function capitalize(string: string) {
     })
     .join(" ");
 }
+
+function getRandomElement(array: any[]) {
+  return array[Math.floor(Math.random() * array.length)];
+}
+
+export { capitalize, getRandomElement };

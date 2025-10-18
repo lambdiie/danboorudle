@@ -1,10 +1,19 @@
 interface Tag {
+  id: number,
+  name: string,
+  count: number,
+  copyright: string,
+  image: string | null,
+  artist: string | null,
+}
+
+interface DanbooruTag {
   name: string;
   id: number;
   post_count: number;
 }
 
-interface Post {
+interface DanbooruPost {
     tag_string_copyright: string,
     tag_string_artist: string,
     file_url: string,

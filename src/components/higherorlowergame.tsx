@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import CardWrapper from "./cardwrapper";
-import { getRandomElement } from "@/lib/dataFetching";
+import { getRandomElement } from "@/lib/utils";
 
 export default function HigherOrLowerGame({ tags }: { tags: Tag[] }) {
   const [tag1, setTag1] = useState<Tag>(getRandomElement(tags));
@@ -15,7 +15,7 @@ export default function HigherOrLowerGame({ tags }: { tags: Tag[] }) {
     setTag1(tag2);
     setTag2(getRandomElement(tags));
 
-    if (tag.post_count >= otherTag.post_count) {
+    if (tag.count >= otherTag.count) {
       setStreak(streak + 1);
       if (streak >= maxStreak) setMaxStreak(maxStreak + 1);
       setWin(true);
