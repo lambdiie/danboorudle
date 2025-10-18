@@ -5,6 +5,7 @@ interface Tag {
   copyright: string,
   image: string | null,
   artist: string | null,
+  artist_link: string | null,
 }
 
 interface DanbooruTag {

@@ -50,7 +50,7 @@ export default function CardWrapper({
           <p>
             Artist:{" "}
             <a
-              href={""}
+              href={tag.artist_link ?? ""}
               target="_blank"
               rel="noopener noreferrer"
               className="text-blue-500"

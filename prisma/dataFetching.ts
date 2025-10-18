@@ -1,4 +1,4 @@
-import type { Tag } from "../app/generated/prisma";
+import type { Tag } from "@/app/generated/prisma";
 
 export async function fetchTagData(): Promise<Tag[]> {
   const tagArray: Tag[] = [];
@@ -7,7 +7,7 @@ export async function fetchTagData(): Promise<Tag[]> {
     const tagSearchParams = new URLSearchParams({
       "search[order]": "count",
       "search[category]": "4",
-      limit: "1000",
+      limit: "100",
       page: `${i}`,
     });
 
@@ -16,20 +16,22 @@ export async function fetchTagData(): Promise<Tag[]> {
     );
     const tags = await tagdata.json();
 
-    let count = 1;
-    tags.map(async (tag: DanbooruTag) => {
+    const newTags = await Promise.all(tags.map(async (tag: DanbooruTag) => {
       const post = await fetchPostData(tag);
+
+      console.log(tag.name)
 
       return {
         name: tag.name,
         count: tag.post_count,
-        copyright: post.tag_string_copyright.split(" ")[0],
-        image: post.file_url,
-        artist: post.tag_string_artist.split(" ")[0],
-      }
-    })
+        copyright: post.tag_string_copyright ? post.tag_string_copyright.split(" ")[0]: null,
+        image: post.file_url || null,
+        artist: post.tag_string_artist ? post.tag_string_artist.split(" ")[0]: null,
+        artist_link: post.source || null,
+      };
+    }));
 
-    tagArray.push(...tags);
+    tagArray.push(...newTags);
   }
 
   return tagArray;
@@ -38,14 +40,20 @@ export async function fetchTagData(): Promise<Tag[]> {
 async function fetchPostData(tag: DanbooruTag): Promise<DanbooruPost> {
   const postSearchParams = new URLSearchParams({
     tags: tag.name + " rating:general solo",
-    limit: "1",
+    limit: "10",
   });
 
-  const postdata = await fetch(
-    "https://danbooru.donmai.us/posts.json?" + postSearchParams
-  );
-  const posts = await postdata.json();
-  await new Promise(resolve => setTimeout(resolve, 1000));
+  let postdata;
+  do {
+    postdata = await fetch(
+      "https://danbooru.donmai.us/posts.json?" + postSearchParams
+    );
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  } while (postdata.status != 200);
 
-  return posts[0];
+  const posts = await postdata.json();
+  let index = 0;
+  while (posts.is_banned || posts.file_ext != "png" || posts.file_ext != "jpg") ++index;
+
+  return posts[index];
 }
