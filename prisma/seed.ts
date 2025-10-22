@@ -1,4 +1,4 @@
-import { PrismaClient, Prisma } from "@/app/generated/prisma";
+import { PrismaClient, Prisma } from "@/generated/prisma/client";
 import { fetchTagData } from "./dataFetching";
 
 const prisma = new PrismaClient();

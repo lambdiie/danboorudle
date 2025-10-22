@@ -1,4 +1,22 @@
-import type { Tag } from "@/app/generated/prisma";
+import { type Tag } from "@/generated/prisma/client";
+
+interface DanbooruTag {
+  name: string;
+  id: number;
+  post_count: number;
+}
+
+interface DanbooruPost {
+  tag_string_copyright: string;
+  tag_string_artist: string;
+  file_url: string;
+  source: string;
+  image_width: number;
+  image_height: number;
+  pixiv_id: string;
+  is_banned: boolean,
+  file_ext: string,
+}
 
 export async function fetchTagData(): Promise<Tag[]> {
   const tagArray: Tag[] = [];

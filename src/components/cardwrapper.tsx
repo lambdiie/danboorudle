@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { type Tag } from "@/generated/prisma/client";
 import {
   Card,
   CardAction,

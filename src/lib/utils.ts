@@ -1,5 +1,4 @@
 import { clsx, type ClassValue } from "clsx";
-import { get } from "http";
 import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
@@ -19,7 +18,7 @@ function capitalize(string: string) {
     .join(" ");
 }
 
-function getRandomElement(array: any[]) {
+function getRandomElement<T>(array: T[]) {
   return array[Math.floor(Math.random() * array.length)];
 }
 

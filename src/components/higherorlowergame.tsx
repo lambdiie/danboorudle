@@ -1,5 +1,6 @@
 'use client'
 
+import { type Tag } from "@/generated/prisma/client";
 import { useState } from "react";
 import CardWrapper from "./cardwrapper";
 import { getRandomElement } from "@/lib/utils";
