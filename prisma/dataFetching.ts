@@ -27,7 +27,7 @@ export async function fetchTagData(): Promise<Tag[]> {
         copyright: post.tag_string_copyright ? post.tag_string_copyright.split(" ")[0]: null,
         image: post.file_url || null,
         artist: post.tag_string_artist ? post.tag_string_artist.split(" ")[0]: null,
-        artist_link: post.source || null,
+        artist_link: findImage(post),
       };
     }));
 
@@ -51,9 +51,20 @@ async function fetchPostData(tag: DanbooruTag): Promise<DanbooruPost> {
     await new Promise((resolve) => setTimeout(resolve, 500));
   } while (postdata.status != 200);
 
-  const posts = await postdata.json();
+  const posts: DanbooruPost[] = await postdata.json();
   let index = 0;
-  while (posts.is_banned || posts.file_ext != "png" || posts.file_ext != "jpg") ++index;
+  
+  while (posts[index].is_banned || (posts[index].file_ext != "png" && posts[index].file_ext != "jpg") || !posts[index].file_url || !posts[index].source.includes("https")) {
+    ++index;
+  }
 
   return posts[index];
+}
+
+function findImage(post: DanbooruPost) {
+  if (post.source) {
+    if (post.pixiv_id) return "https://www.pixiv.net/artworks/" + post.pixiv_id
+    return post.source;
+  }
+  return null;
 }
