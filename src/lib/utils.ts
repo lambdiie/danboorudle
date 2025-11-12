@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { type Tag } from "@/generated/prisma/client";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -18,8 +19,14 @@ function capitalize(string: string) {
     .join(" ");
 }
 
-function getRandomElement<T>(array: T[]) {
-  return array[Math.floor(Math.random() * array.length)];
+function getRandomElement(array: Tag[], exclude: Tag | null = null) {
+  let elem;
+
+  do {
+    elem = array[Math.floor(Math.random() * array.length)]
+  } while (exclude && elem.name === exclude.name)
+
+  return elem;
 }
 
 export { capitalize, getRandomElement };

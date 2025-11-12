@@ -16,23 +16,15 @@ import { capitalize } from "@/lib/utils";
 export default function CardWrapper({
   tag,
   otherTag,
-  order,
   onClick,
 }: {
   tag: Tag;
-  otherTag: Tag,
-  order: number,
-  onClick: (tag: Tag, otherTag: Tag) => void,
+  otherTag: Tag;
+  onClick: (tag: Tag, otherTag: Tag) => void;
 }) {
   return (
     <button onClick={() => onClick(tag, otherTag)}>
       <Card className="transition duration-200 ease-in-out hover:-translate-y-1 hover:cursor-pointer">
-        <CardHeader>
-          <CardTitle>{capitalize(tag.name)}</CardTitle>
-          <CardDescription>
-            {capitalize(tag.copyright)}
-          </CardDescription>
-        </CardHeader>
         <CardContent className="flex flex-col gap-8">
           <div className="bg-gray-100 w-96 h-96 relative">
             <Image
@@ -42,23 +34,14 @@ export default function CardWrapper({
               style={{ objectFit: "contain" }}
             ></Image>
           </div>
-          <h1 className="leading-none font-semibold text-4xl">
-            {order == 1 ? tag.count.toLocaleString("en-US") : "??????"}
-          </h1>
+          <CardHeader>
+            <CardTitle className="text-xl">{capitalize(tag.name)}</CardTitle>
+            <CardDescription>{capitalize(tag.copyright)}</CardDescription>
+          </CardHeader>
         </CardContent>
-        <CardFooter className="justify-center">
-          <p>
-            Artist:{" "}
-            <a
-              href={tag.artist_link ?? ""}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-500"
-            >
-              {capitalize(tag.artist || "")}
-            </a>
-          </p>
-        </CardFooter>
+        {/* <CardFooter className="text-gray-400 justify-center">
+          Click to choose
+        </CardFooter> */}
       </Card>
     </button>
   );

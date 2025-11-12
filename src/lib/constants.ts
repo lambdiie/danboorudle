@@ -1,0 +1,1 @@
+export const CLICK_WAIT_TIME = 3000;
