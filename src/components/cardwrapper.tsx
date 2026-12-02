@@ -54,6 +54,7 @@ export default function CardWrapper({
               alt={tag.name}
               fill={true}
               style={{ objectFit: "contain" }}
+							draggable={false}
               unoptimized
             ></Image>
           </div>
