@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Tag } from "@/generated/prisma/client";
 import { getRandomElement } from "@/lib/utils";
 import CardWrapper from "./cardwrapper";
 
-export type GameState = "guess" | "reveal";
+export type GameState = "guess" | "reveal" | "result" | "fade";
 export type Result = "win" | "lose" | null;
 
 export default function HigherOrLowerGame({
@@ -32,9 +32,7 @@ export default function HigherOrLowerGame({
 	}
 
 	function handleRevealEnd() {
-		setTag1(tag2);
-		setTag2(getRandomElement(tags));
-		setGameState("guess");
+		setGameState("result");
 
 		if (pendingWin) {
 			const next = streak + 1;
@@ -47,9 +45,34 @@ export default function HigherOrLowerGame({
 		}
 	}
 
+	useEffect(() => {
+		if (gameState === "result") {
+			const timer = setTimeout(() => setGameState("fade"), 1200);
+			return () => clearTimeout(timer);
+		}
+
+		if (gameState === "fade") {
+			const timer = setTimeout(() => {
+				setTag1(tag2);
+				setTag2(getRandomElement(tags));
+				setResult(null);
+				setGameState("guess");
+			}, 200);
+
+			return () => clearTimeout(timer);
+		}
+	}, [gameState, tag2, tags]);
+
 	return (
 		<main className="flex gap-16 items-center w-fit">
-			<CardWrapper tag={tag1} otherTag={tag2} order={1} gameState={gameState} onClick={handleClick} />
+			<CardWrapper
+				tag={tag1}
+				otherTag={tag2}
+				order={1}
+				gameState={gameState}
+				onClick={handleClick}
+				border={gameState === "result" ? (tag1.count >= tag2.count ? "green" : "red") : null}
+			/>
 			<div className="flex flex-col items-center">
 				{result === "win" ? (
 					<p className="text-green-500">Win!</p>
@@ -59,7 +82,15 @@ export default function HigherOrLowerGame({
 				<p>Current Streak: {streak}</p>
 				<p>Max Streak: {maxStreak}</p>
 			</div>
-			<CardWrapper tag={tag2} otherTag={tag1} order={2} gameState={gameState} onClick={handleClick} onRevealEnd={handleRevealEnd} />
+			<CardWrapper
+				tag={tag2}
+				otherTag={tag1}
+				order={2}
+				gameState={gameState}
+				onClick={handleClick}
+				onRevealEnd={handleRevealEnd}
+				border={gameState === "result" ? (tag2.count >= tag1.count ? "green" : "red") : null}
+			/>
 		</main>
 	);
 }

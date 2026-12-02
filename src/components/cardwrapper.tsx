@@ -21,6 +21,7 @@ export default function CardWrapper({
   gameState,
   onClick,
   onRevealEnd,
+  border,
 }: {
   tag: Tag;
   otherTag: Tag;
@@ -28,16 +29,26 @@ export default function CardWrapper({
   gameState: GameState;
   onClick: (tag: Tag, otherTag: Tag) => void;
   onRevealEnd?: () => void;
+  border?: "green" | "red" | null;
 }) {
+  const ringClass =
+    border === "green"
+      ? "ring-green-400"
+      : border === "red"
+        ? "ring-red-400"
+        : "ring-transparent";
+
   return (
     <button type="button" onClick={() => onClick(tag, otherTag)}>
-      <Card className="transition duration-200 ease-in-out hover:-translate-y-1 hover:cursor-pointer">
+      <Card className={`transition duration-200 ease-in-out hover:-translate-y-1 hover:cursor-pointer ring-4 ${ringClass}`}>
         <CardHeader>
           <CardTitle>{capitalize(tag.name)}</CardTitle>
           <CardDescription>{capitalize(tag.copyright)}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-8">
-          <div className="bg-gray-100 w-96 h-96 relative">
+          <div
+            className={`bg-gray-100 w-96 h-96 relative`}
+          >
             <Image
               src={tag.image || ""}
               alt={tag.name}
@@ -49,7 +60,7 @@ export default function CardWrapper({
           <h1 className="leading-none font-semibold text-4xl">
             {order === 1 ? (
               tag.count.toLocaleString("en-US")
-            ) : gameState === "reveal" ? (
+            ) : gameState !== "guess" ? (
               <CountUp
                 to={tag.count}
                 from={0}
