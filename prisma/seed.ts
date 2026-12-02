@@ -1,6 +1,6 @@
 import { PrismaNeon } from "@prisma/adapter-neon";
 import { type Prisma, PrismaClient } from "@/generated/prisma/client";
-import { fetchTagData } from "./dataFetching";
+import { fetchTagData } from "./fetch_tag_data";
 
 const adapter = new PrismaNeon({
 	connectionString: process.env.DATABASE_URL as string,
