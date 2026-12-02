@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Tag } from "@/generated/prisma/client";
 import { getRandomElement } from "@/lib/utils";
 import CardWrapper from "./cardwrapper";
@@ -19,14 +19,31 @@ export default function HigherOrLowerGame({
 }) {
 	const [tag1, setTag1] = useState<Tag>(initialTag1);
 	const [tag2, setTag2] = useState<Tag>(initialTag2);
+
 	const [streak, setStreak] = useState(0);
 	const [maxStreak, setMaxStreak] = useState(0);
 	const [gameState, setGameState] = useState<GameState>("guess");
 	const [result, setResult] = useState<Result>(null);
 	const [pendingWin, setPendingWin] = useState(false);
 
+	const nextTagRef = useRef<Tag | null>(null);
+	const preloadedImageRef = useRef<HTMLImageElement | null>(null);
+
 	function handleClick(tag: Tag, otherTag: Tag) {
 		if (gameState !== "guess") return;
+
+		// Pick the next hidden tag now so its image can download during
+		// the reveal/result/fade phases instead of after the swap.
+		const pool = tags.filter((t) => t.id !== tag2.id);
+		const upcoming = getRandomElement(pool.length > 0 ? pool : tags);
+		nextTagRef.current = upcoming;
+
+		if (upcoming.image) {
+			const img = new window.Image();
+			img.src = upcoming.image;
+			preloadedImageRef.current = img;
+		}
+
 		setPendingWin(tag.count >= otherTag.count);
 		setGameState("reveal");
 	}
@@ -53,15 +70,17 @@ export default function HigherOrLowerGame({
 
 		if (gameState === "fade") {
 			const timer = setTimeout(() => {
+				const next = nextTagRef.current;
 				setTag1(tag2);
-				setTag2(getRandomElement(tags));
+				if (next) setTag2(next);
+				nextTagRef.current = null;
 				setResult(null);
 				setGameState("guess");
 			}, 200);
 
 			return () => clearTimeout(timer);
 		}
-	}, [gameState, tag2, tags]);
+	}, [gameState, tag2]);
 
 	return (
 		<main className="flex gap-16 items-center w-fit">
