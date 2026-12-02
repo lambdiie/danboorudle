@@ -31,16 +31,16 @@ export default function CardWrapper({
   onRevealEnd?: () => void;
   border?: "green" | "red" | null;
 }) {
-  const ringClass =
+  const revealClass =
     border === "green"
-      ? "ring-green-400"
+      ? "ring-green-400 scale-105"
       : border === "red"
-        ? "ring-red-400"
+        ? "ring-red-400 scale-95"
         : "ring-transparent";
 
   return (
     <button type="button" onClick={() => onClick(tag, otherTag)}>
-      <Card className={`transition duration-200 ease-in-out hover:-translate-y-1 hover:cursor-pointer ring-4 ${ringClass}`}>
+      <Card className={`transition duration-200 ease-in-out hover:-translate-y-1 hover:cursor-pointer ring-4 ${revealClass}`}>
         <CardHeader>
           <CardTitle>{capitalize(tag.name)}</CardTitle>
           <CardDescription>{capitalize(tag.copyright)}</CardDescription>
