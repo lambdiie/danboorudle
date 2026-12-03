@@ -76,7 +76,7 @@ export default function HigherOrLowerGame({
 				nextTagRef.current = null;
 				setResult(null);
 				setGameState("guess");
-			}, 200);
+			}, 400);
 
 			return () => clearTimeout(timer);
 		}
